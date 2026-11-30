@@ -2,7 +2,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: meditrack-hpa
-  namespace: capstone-meenakshi
+  namespace: capstone-divanshi
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
