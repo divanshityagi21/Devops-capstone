@@ -19,7 +19,7 @@ variable "environment" {
 
 variable "namespace" {
   type    = string
-  default = "capstone-meenakshi"
+  default = "capstone-divanshi"
 }
 
 variable "app_version" {
