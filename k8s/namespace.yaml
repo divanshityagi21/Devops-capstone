@@ -4,4 +4,4 @@ metadata:
   name: capstone-divanshi
   labels:
     app.kubernetes.io/part-of: meditrack-platform
-    owner: meenakshi
+    owner: divanshi
