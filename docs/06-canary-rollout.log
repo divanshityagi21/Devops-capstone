@@ -1,9 +1,9 @@
-meenakshi@ubuntu:~/ensp461-capstone$ kubectl get svc meditrack-stable meditrack-canary -n capstone-meenakshi
+divanshi@ubuntu:~/ensp461-capstone$ kubectl get svc meditrack-stable meditrack-canary -n capstone-divanshi
 NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
 meditrack-stable   ClusterIP   10.102.49.75    <none>        80/TCP    54s
 meditrack-canary   ClusterIP   10.105.170.60   <none>        80/TCP    54s
 
-meenakshi@ubuntu:~/ensp461-capstone$ # Run weighted Canary controller (Phase 1: 10% -> Phase 2: 50% -> Phase 3: Faulty 30% -> Auto-Rollback)
+divanshi@ubuntu:~/ensp461-capstone$ # Run weighted Canary controller (Phase 1: 10% -> Phase 2: 50% -> Phase 3: Faulty 30% -> Auto-Rollback)
 [PHASE1-10PCT] total=40 stable_hits=36 canary_hits=4 ok=40 errors=0 error_rate=0.0%
 >>> GATE_1 PASSED (error_rate <= 5.0%) -> PROMOTE to 50% canary
 [PHASE2-50PCT] total=40 stable_hits=20 canary_hits=20 ok=40 errors=0 error_rate=0.0%
