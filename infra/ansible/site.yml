@@ -5,7 +5,7 @@
   vars:
     platform_root: "/tmp/meditrack-ops"
     service_name: "MediTrack"
-    k8s_namespace: "capstone-meenakshi"
+    k8s_namespace: "capstone-divanshi"
   tasks:
     - name: Ensure operational directories exist
       ansible.builtin.file:
@@ -25,7 +25,7 @@
         content: |
           {
             "service": "MediTrack",
-            "namespace": "capstone-meenakshi",
+            "namespace": "capstone-divanshi",
             "managed_by": "ansible",
             "observability": ["prometheus", "grafana", "json-logs"],
             "security": ["trivy", "vault-kv2", "k8s-networkpolicy"]
