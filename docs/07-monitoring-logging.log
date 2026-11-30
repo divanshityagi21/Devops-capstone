@@ -1,4 +1,4 @@
-meenakshi@ubuntu:~/ensp461-capstone$ # Seed 5 domain records and generate live API traffic
+divanshi@ubuntu:~/ensp461-capstone$ # Seed 5 domain records and generate live API traffic
 {"department":"Cardiology","heart_rate":75,"integrity_tag":"df02c1a5c1b70fd9","patient_id":"PAT-201","severity":"NORMAL","slot":"primary","status":"recorded"}
 
 {"department":"Cardiology","heart_rate":78,"integrity_tag":"a7178f30d6f5a9f4","patient_id":"PAT-202","severity":"NORMAL","slot":"primary","status":"recorded"}
@@ -10,7 +10,7 @@ meenakshi@ubuntu:~/ensp461-capstone$ # Seed 5 domain records and generate live A
 {"department":"Cardiology","heart_rate":87,"integrity_tag":"d5c2bb72d6395a7e","patient_id":"PAT-205","severity":"NORMAL","slot":"primary","status":"recorded"}
 
 
-meenakshi@ubuntu:~/ensp461-capstone$ curl -s http://127.0.0.1:15200/metrics
+divanshi@ubuntu:~/ensp461-capstone$ curl -s http://127.0.0.1:15200/metrics
 # HELP meditrack_http_requests_total Total HTTP requests served
 # TYPE meditrack_http_requests_total counter
 meditrack_http_requests_total{version="1.0.0",slot="primary"} 15
@@ -24,16 +24,16 @@ meditrack_http_request_duration_seconds_sum{version="1.0.0",slot="primary"} 0.17
 # TYPE meditrack_records_total gauge
 meditrack_records_total{slot="primary"} 5
 
-meenakshi@ubuntu:~/ensp461-capstone$ # Query Prometheus HTTP API for scrape health (up) and request counter
-meenakshi@ubuntu:~/ensp461-capstone$ curl -s 'http://127.0.0.1:19092/api/v1/query?query=up' | jq -c '.data.result[] | {job:.metric.job, up:.value[1]}'
+divanshi@ubuntu:~/ensp461-capstone$ # Query Prometheus HTTP API for scrape health (up) and request counter
+divanshi@ubuntu:~/ensp461-capstone$ curl -s 'http://127.0.0.1:19092/api/v1/query?query=up' | jq -c '.data.result[] | {job:.metric.job, up:.value[1]}'
 {"job":"meditrack","up":"1"}
-meenakshi@ubuntu:~/ensp461-capstone$ curl -s 'http://127.0.0.1:19092/api/v1/query?query=meditrack_http_requests_total' | jq -c '.data.result[] | {metric:.metric.__name__, value:.value[1]}'
+divanshi@ubuntu:~/ensp461-capstone$ curl -s 'http://127.0.0.1:19092/api/v1/query?query=meditrack_http_requests_total' | jq -c '.data.result[] | {metric:.metric.__name__, value:.value[1]}'
 {"metric":"meditrack_http_requests_total","value":"15"}
-meenakshi@ubuntu:~/ensp461-capstone$ curl -s 'http://127.0.0.1:19092/api/v1/rules' | jq -c '.data.groups[].rules[] | {alert:.name, state:.state}'
+divanshi@ubuntu:~/ensp461-capstone$ curl -s 'http://127.0.0.1:19092/api/v1/rules' | jq -c '.data.groups[].rules[] | {alert:.name, state:.state}'
 {"alert":"HighErrorRate","state":"inactive"}
 {"alert":"ServiceDown","state":"inactive"}
 
-meenakshi@ubuntu:~/ensp461-capstone$ # Structured JSON application logs (tail -n 5)
+divanshi@ubuntu:~/ensp461-capstone$ # Structured JSON application logs (tail -n 5)
 {"ts": "2026-11-25T18:10:37.476838+00:00", "level": "INFO", "service": "meditrack", "version": "1.0.0", "slot": "primary", "method": "GET", "path": "/health", "status": 200, "latency_ms": 0.1, "trace_id": "19b895b87180"}
 {"ts": "2026-11-25T18:10:37.484706+00:00", "level": "INFO", "service": "meditrack", "version": "1.0.0", "slot": "primary", "method": "GET", "path": "/health", "status": 200, "latency_ms": 0.18, "trace_id": "fcdc1f4b5100"}
 {"ts": "2026-11-25T18:10:37.492077+00:00", "level": "INFO", "service": "meditrack", "version": "1.0.0", "slot": "primary", "method": "GET", "path": "/health", "status": 200, "latency_ms": 0.1, "trace_id": "0fd6acde5ab2"}
