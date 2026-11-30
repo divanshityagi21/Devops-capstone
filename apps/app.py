@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MediTrack - Healthcare Patient Triage & Vitals Microservice (ENSP461 Capstone - Meenakshi Rakesh)."""
+"""MediTrack - Healthcare Patient Triage & Vitals Microservice (ENSP461 Capstone - Divanshi Tyagi)."""
 import hashlib
 import hmac
 import json
