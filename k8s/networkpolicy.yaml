@@ -2,7 +2,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: meditrack-netpol
-  namespace: capstone-meenakshi
+  namespace: capstone-divanshi
 spec:
   podSelector:
     matchLabels:
