@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-NS="capstone-meenakshi"
+NS="capstone-divanshi"
 DEPLOY="meditrack-stable"
 DESIRED=$(grep -E '^  replicas:' k8s/deployment-stable.yaml | awk '{print $2}')
 LIVE=$(kubectl get deploy "${DEPLOY}" -n "${NS}" -o jsonpath='{.spec.replicas}')
