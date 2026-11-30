@@ -2,7 +2,7 @@ pipeline {
   agent any
   environment {
     APP_IMAGE = 'meditrack-app'
-    K8S_NS    = 'capstone-meenakshi'
+    K8S_NS    = 'capstone-divanshi'
     VAULT_ADDR = 'http://127.0.0.1:8200'
   }
   stages {
