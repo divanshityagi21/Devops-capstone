@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: meditrack-stable
-  namespace: capstone-meenakshi
+  namespace: capstone-divanshi
   labels:
     app: meditrack
     track: stable
