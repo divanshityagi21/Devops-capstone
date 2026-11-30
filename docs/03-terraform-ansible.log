@@ -1,4 +1,4 @@
-meenakshi@ubuntu:~/ensp461-capstone$ cd infra/terraform && terraform init -input=false -no-color
+divanshi@ubuntu:~/ensp461-capstone$ cd infra/terraform && terraform init -input=false -no-color
 so that Terraform can guarantee to make the same selections by default when
 you run "terraform init" in the future.
 
@@ -12,7 +12,7 @@ If you ever set or change modules or backend configuration for Terraform,
 rerun this command to reinitialize your working directory. If you forget, other
 commands will detect it and remind you to do so if necessary.
 
-meenakshi@ubuntu:~/ensp461-capstone$ terraform apply -auto-approve -no-color
+divanshi@ubuntu:~/ensp461-capstone$ terraform apply -auto-approve -no-color
 null_resource.provision_docker_network: Provisioning with 'local-exec'...
 null_resource.provision_docker_network (local-exec): Executing: ["/bin/sh" "-c" "docker network inspect meditrack-net >/dev/null 2>&1 || docker network create meditrack-net"]
 local_file.runtime_env: Creating...
@@ -30,7 +30,7 @@ docker_network = "meditrack-net"
 runtime_env_file = "./generated/runtime.env"
 slo_policy_file = "./generated/slo-policy.json"
 
-meenakshi@ubuntu:~/ensp461-capstone$ ansible-playbook -i infra/ansible/inventory.ini infra/ansible/site.yml
+divanshi@ubuntu:~/ensp461-capstone$ ansible-playbook -i infra/ansible/inventory.ini infra/ansible/site.yml
 
 PLAY [Provision and verify MediTrack DevOps platform host] *********************
 
@@ -61,8 +61,8 @@ PLAY RECAP *********************************************************************
 localhost                  : ok=6    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 
 
-meenakshi@ubuntu:~/ensp461-capstone$ # Idempotency check (2nd Ansible run must report changed=0)
-meenakshi@ubuntu:~/ensp461-capstone$ ansible-playbook -i infra/ansible/inventory.ini infra/ansible/site.yml | tail -n 6
+divanshi@ubuntu:~/ensp461-capstone$ # Idempotency check (2nd Ansible run must report changed=0)
+divanshi@ubuntu:~/ensp461-capstone$ ansible-playbook -i infra/ansible/inventory.ini infra/ansible/site.yml | tail -n 6
     "msg": "MediTrack host ready | Docker=Docker version 29.9.2, build a82e528 | K8s=node/minikube"
 }
 
